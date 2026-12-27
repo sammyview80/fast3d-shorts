@@ -1,0 +1,12 @@
+.venv/
+models/
+__pycache__/
+*.pyc
+films/*/geo/
+films/*/frames/
+films/*/out/
+films/*/s[0-9]*.json
+films/*/audio/
+films/*/shots.json
+films/*/PLAN.md
+.DS_Store

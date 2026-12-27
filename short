@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# The one command of this repo. ./short help
+D="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; [ -x "$D/.venv/bin/python" ] || { echo "Run $D/install.sh first." >&2; exit 1; }
+PYTHONPATH="$D" exec "$D/.venv/bin/python" -m kit.cli "$@"
