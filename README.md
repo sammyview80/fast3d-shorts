@@ -4,6 +4,8 @@ Give a coding agent a topic, get a finished vertical 3D explainer short: script,
 
 ![Frames of the example film](docs/popcorn.jpg)
 
+The example film, 17 s, made only with this repository: [docs/popcorn.mp4](docs/popcorn.mp4). Its full render took about 35 minutes on the laptop GPU named below; a half-size draft takes about 8.
+
 ## Install
 
 ```bash
