@@ -4,6 +4,8 @@ description: Makes a finished vertical 3D explainer short (1080x1920, 15 to 60 s
 ---
 # Make a 3D short
 
+What the user typed after the command is the topic. If there is nothing, offer three topics (step 1).
+
 The kit is the repository that holds this file:
 
 ```bash
@@ -12,7 +14,7 @@ REPO=$(cd "$(dirname "$(readlink -f PATH_OF_THIS_FILE)")/../.." && pwd)     # th
 
 If `$REPO/.venv` is missing, run `$REPO/install.sh` once. If something fails later, run `$REPO/short doctor`.
 
-Read `$REPO/docs/STYLE.md` before you write the script and `$REPO/docs/KIT.md` before you write scenes. Look at `$REPO/films/popcorn` for the level of detail that is expected.
+Read `$REPO/docs/STYLE.md` before you write the script and `$REPO/docs/KIT.md` before you write scenes. Look at `$REPO/films/popcorn` for the level of detail that is expected, and copy from `$REPO/films/cookbook/scenes.py`: one recipe each for pressing, beating, breathing organs, cutaway, walking and smiling, melting, falling, flame and smoke, growing, layers.
 
 ## Steps
 

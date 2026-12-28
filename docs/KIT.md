@@ -1,6 +1,6 @@
 # The 3D kit
 
-`from kit import *` in `scenes.py`. One function per take: `def take01(S): ...`. Units: 1 = 10 cm, Y up, the front looks along +Z. Read the docstrings in `kit/*.py` for all parameters; the working examples are `films/_template` and `films/popcorn`.
+`from kit import *` in `scenes.py`. One function per take: `def take01(S): ...`. Units: 1 = 10 cm, Y up, the front looks along +Z. Read the docstrings in `kit/*.py` for all parameters; the working examples are `films/_template`, `films/cookbook` (one technique per take) and `films/popcorn`.
 
 ## Time
 - `S.T`: seconds in the take, one value per frame. Everything that moves is an array over `S.T`.

@@ -1,5 +1,5 @@
-.venv/
-models/
+.venv
+/models
 __pycache__/
 *.pyc
 films/*/geo/

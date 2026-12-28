@@ -155,10 +155,10 @@ def hair_shape(L0=.010, L1=.026, mess=.5):
 def long_hair(L=.26, mess=.12):
     """Falls from a middle parting, over the skull and down the back and sides."""
     def f(P, N, n, seg, r):
-        c, R = np.array([0, .035, -.085]), np.array([.088, .118, .118]); step = L*(1+.25*r.random((n, 1)))/(seg-1); side = np.sign(P[:, :1]+r.normal(0, .004, (n, 1))); cl = lumpy(P, 30, r)*mess; p = P+N*.001; X = [p]
+        c, R = np.array([0, .035, -.085]), np.array([.088, .118, .118]); step = L*(1+.25*r.random((n, 1)))/(seg-1); side = np.sign(P[:, :1]+r.normal(0, .004, (n, 1))); cl = lumpy(P, 30, r)*mess; wide = r.random((n, 1)); p = P+N*.001; X = [p]
         for k in range(1, seg):
             q = k/(seg-1); d = unit(np.c_[side*.55*(1-q)**5-np.sign(p[:, :1])*np.clip(np.abs(p[:, :1])-.088, 0, .03)*12, np.full(n, -.9), np.full(n, -.55*(1-q)**2)]+cl); p = p+d*step; u = (p-c)/R; l = np.linalg.norm(u, axis=1, keepdims=True); lay = 1.01+.06*r.random((n, 1)) if k == 1 else lay
-            p = np.where(l < lay, c+u/l*lay*R, p); front = np.clip((.062-p[:, 1:2])/.05, 0, 1)*np.clip((p[:, 2:]+.075)/.03, 0, 1); p[:, :1] = side*np.maximum(np.abs(p[:, :1]), .078*front**.6); low = p[:, 1:2] < -.11; p[:, 2:] = np.where(low & (p[:, 2:] > -.10), p[:, 2:]-.35*step, p[:, 2:]); X.append(p)
+            p = np.where(l < lay, c+u/l*lay*R, p); front = np.clip((.062-p[:, 1:2])/.05, 0, 1)*np.clip((p[:, 2:]+.075)/.03, 0, 1); p[:, :1] = side*np.maximum(np.abs(p[:, :1]), (.074+.016*wide)*front**.6); low = p[:, 1:2] < -.11; p[:, 2:] = np.where(low & (p[:, 2:] > -.10), p[:, 2:]-.35*step, p[:, 2:]); X.append(p)
         return np.stack(X, 1)-P[:, None]
     return f
 HAIR = {"short": (hair_shape(), 26000, 7), "crop": (hair_shape(.006, .012, .3), 30000, 7), "long": (long_hair(), 45000, 18)}

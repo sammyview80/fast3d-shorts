@@ -1,8 +1,18 @@
 #!/usr/bin/env bash
 # One step: ./install.sh   Needs a GPU with ray tracing (NVIDIA or AMD on Linux, Apple Silicon on a Mac), ffmpeg and about 3 GB of disk.
+# ./install.sh --link   only adds the /make-3d-short command to the coding agents on this computer.
 # Safe to run again. Everything stays in this folder, except the Vork renderer (~/.local) and the skill links.
 set -euo pipefail; cd "$(dirname "$(readlink -f "$0")")"; export PATH="$HOME/.local/bin:$PATH"
 say() { printf '\n== %s\n' "$*"; }
+link() { mkdir -p "$(dirname "$2")"; if [ -e "$2" ] && [ ! -L "$2" ]; then echo "kept your own $2"; else ln -sfn "$1" "$2"; echo "$2"; fi; }
+link_commands() {      # ~/.agents/skills: Codex, Antigravity, Gemini CLI, OpenCode, Copilot
+  say "Command /make-3d-short for your coding agents"; S="$PWD/skills/make-3d-short"
+  link "$S" "$HOME/.agents/skills/make-3d-short"
+  if [ -d "$HOME/.claude" ]; then link "$S" "$HOME/.claude/skills/make-3d-short"; fi
+  if [ -d "$HOME/.cursor" ]; then link "$S" "$HOME/.cursor/skills/make-3d-short"; fi
+  if [ -d "$HOME/.config/opencode" ]; then link "$PWD/.opencode/commands/make-3d-short.md" "$HOME/.config/opencode/commands/make-3d-short.md"; fi
+}
+if [ "${1:-}" = --link ]; then link_commands; exit 0; fi
 command -v curl >/dev/null || { echo "Install curl first."; exit 1; }
 command -v ffmpeg >/dev/null || { echo "Install ffmpeg first: sudo apt install ffmpeg   or   brew install ffmpeg"; exit 1; }
 say "Python"
@@ -21,9 +31,7 @@ M="${FAST3D_MODELS:-models}"; mkdir -p "$M"; get() { [ -s "$M/$2" ] || { curl -f
 K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0; A=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
 get $K kokoro-v1.0.onnx; get $K voices-v1.0.bin
 [ -s "$M/$A/tokens.txt" ] || { get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models $A.tar.bz2; tar -xjf "$M/$A.tar.bz2" -C "$M"; rm -f "$M/$A.tar.bz2"; }
-say "Skill for coding agents"
-for d in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.agents/skills"; do
-  [ -d "$(dirname "$d")" ] || continue; mkdir -p "$d"; [ -e "$d/make-3d-short" ] && [ ! -L "$d/make-3d-short" ] && { echo "kept your own $d/make-3d-short"; continue; }; ln -sfn "$PWD/skills/make-3d-short" "$d/make-3d-short"; echo "$d/make-3d-short"; done
+link_commands
 say "Self-test"
 ./short doctor
-echo; echo "Ready. Try: ./short make popcorn   or tell your agent: use the make-3d-short skill to make a short about ..."
+echo; echo "Ready. Try: ./short make popcorn   or in your coding agent: /make-3d-short why popcorn pops   (Codex: \$make-3d-short ...)"
